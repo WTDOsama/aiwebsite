@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusAI | The Ultimate AI Tools Directory</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --bg-color: #0a192f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #a8b2d1;
+            --accent-blue: #0061ff;
+            --accent-cyan: #60efff;
+            --gradient-main: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 97, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(96, 239, 255, 0.08) 0%, transparent 40%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .gradient-text {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: rgba(10, 25, 47, 0.85); 
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .navbar-toggler {
+            border: none;
+            color: white;
+        }
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            padding: 100px 0 60px; 
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-img-container {
+            margin-top: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 97, 255, 0.2);
+            border: 1px solid var(--card-border);
+            position: relative;
+        }
+        
+        .hero-img-container img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-img-container:hover img {
+            transform: scale(1.02);
+        }
+
+        /* --- Search Bar --- */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .form-control-lg {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .form-control-lg:focus {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--accent-cyan);
+            color: white;
+            box-shadow: 0 0 15px rgba(96, 239, 255, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* --- Navigation / Categories --- */
+        .category-nav {
+            display: flex;
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 10px;
+            margin-bottom: 40px;
+            padding: 0;
+        }
+
+        .cat-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap; 
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(96, 239, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* --- Grid & Cards --- */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding-bottom: 80px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            opacity: 0; 
+            transform: translateY(30px);
+        }
+
+        .glass-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-main);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(96, 239, 255, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-right: 15px;
+            flex-shrink: 0;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            margin: 0;
+            color: white;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .try-btn {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 8px 0;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .try-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--gradient-main);
+            z-index: -1;
+            transition: width 0.3s ease;
+        }
+
+        .try-btn:hover {
+            color: #0a192f;
+            border-color: transparent;
+        }
+
+        .try-btn:hover::after {
+            width: 100%;
+        }
+
+        /* --- Scroll To Top Button --- */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            border: none;
+            color: #0a192f;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 97, 255, 0.5);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #scrollTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #scrollTopBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(96, 239, 255, 0.6);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Tweaks (FIXED "Audi" CUT OFF) --- */
+        @media (max-width: 768px) {
+            .category-nav {
+                display: flex;
+                justify-content: flex-start; /* Align items to left */
+                overflow-x: auto; /* Allow horizontal scrolling */
+                overflow-y: hidden; /* Prevent vertical scroll on the nav itself */
+                white-space: nowrap; /* Force items on one line */
+                flex-wrap: nowrap; /* Disable wrapping */
+                padding: 10px 30px 25px 20px; /* Increased Right Padding to 30px! */
+                -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+                max-width: 100%;
+                
+                /* Scrollbar styling */
+                scrollbar-width: auto; /* Show scrollbar */
+            }
+            
+            .category-nav::-webkit-scrollbar {
+                height: 4px; /* Thin scrollbar */
+            }
+            .category-nav::-webkit-scrollbar-thumb {
+                background: var(--accent-cyan);
+                border-radius: 4px;
+            }
+
+            /* Ensure buttons do not shrink or cut off text */
+            .cat-btn {
+                flex: 0 0 auto; 
+                min-width: fit-content; /* FIX: Ensures button width fits text */
+            }
+
+            .hero-section {
+                padding: 90px 0 40px;
+            }
+            
+            #scrollTopBtn {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand gradient-text" href="#">NexusAI <span style="font-size: 0.5em; color: var(--text-muted); font-weight: 400;">Directory</span></a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="fa-solid fa-bars" style="color: white; font-size: 1.5rem;"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link text-white" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#">Submit Tool</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 mb-3">Discover the Best <br><span class="gradient-text">AI Tools & Apps</span></h1>
+                    <p class="lead text-muted mb-4">A curated collection of 80+ cutting-edge AI tools to supercharge your workflow, creativity, and productivity.</p>
+                    
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="Search for tools like 'ChatGPT', 'Midjourney'...">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    </div>
+
+                    <div class="hero-img-container">
+                        <!-- Unsplash image representing multi-platform portfolio -->
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="AI Multi-platform Dashboard" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <!-- Category Filter Tabs -->
+        <div class="category-nav" id="categoryNav">
+            <button class="cat-btn active" data-category="all">All Tools</button>
+            <button class="cat-btn" data-category="text">Text & Chat</button>
+            <button class="cat-btn" data-category="image">Image Gen</button>
+            <button class="cat-btn" data-category="video">Video</button>
+            <button class="cat-btn" data-category="audio">Audio & Voice</button>
+            <button class="cat-btn" data-category="code">Code & Dev</button>
+            <button class="cat-btn" data-category="design">Design & Logo</button>
+            <button class="cat-btn" data-category="productivity">Productivity</button>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="row" id="statsRow" style="margin-bottom: 20px; color: var(--text-muted); font-size: 0.9rem;">
+            <div class="col-12 text-center">
+                Showing <span id="toolCount" class="text-white fw-bold">0</span> tools
+            </div>
+        </div>
+
+        <div class="tools-grid" id="toolsGrid">
+            <!-- Cards will be injected here via JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 NexusAI Directory. Designed with Bootstrap 5 & Glassmorphism.</p>
+            <div class="socials mt-3">
+                <a href="#" style="color: var(--text-muted); margin: 0 10px;"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" style="color: var(--text-muted); margin: 0 10px;"><i class="fa-brands fa-github"></i></a>
+                <a href="#" style="color: var(--text-muted); margin: 0 10px;"><i class="fa-brands fa-discord"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main Logic -->
+    <script>
+        // --- Data Source: All 84 Tools with Official Links ---
+        const toolsData = [
+            // Text & Chat
+            { name: "ChatGPT", category: "text", desc: "OpenAI's advanced conversational AI model for answering questions and content generation.", link: "https://chat.openai.com" },
+            { name: "Bing AI", category: "text", desc: "Microsoft's AI-powered search engine with GPT-4 integration.", link: "https://www.bing.com/new" },
+            { name: "Gemini", category: "text", desc: "Google's multimodal AI assistant capable of understanding text, images, and code.", link: "https://gemini.google.com" },
+            { name: "Jasper", category: "text", desc: "AI copywriter and content generator built specifically for marketing teams.", link: "https://www.jasper.ai" },
+            { name: "Poe", category: "text", desc: "Platform that lets you interact with various AI bots like GPT-4, Claude, and more.", link: "https://poe.com" },
+            { name: "Character.ai", category: "text", desc: "Create and talk to advanced AI characters with distinct personalities.", link: "https://character.ai" },
+            { name: "Perplexity", category: "text", desc: "An AI-powered search engine that provides direct answers with cited sources.", link: "https://www.perplexity.ai" },
+            { name: "You.com", category: "text", desc: "Private search engine with customizable AI assistants.", link: "https://you.com" },
+            { name: "Claude.ai", category: "text", desc: "Anthropic's AI assistant, known for large context windows and safe, natural interaction.", link: "https://claude.ai" },
+            { name: "Pi", category: "text", desc: "Your personal AI assistant designed by Inflection AI to be supportive and smart.", link: "https://pi.ai" },
+            
+            // Code & Dev
+            { name: "Github Copilot", category: "code", desc: "Your AI pair programmer that suggests code and functions in real-time.", link: "https://github.com/features/copilot" },
+            { name: "Hugging Face", category: "code", desc: "The platform where the machine learning community collaborates on models.", link: "https://huggingface.co" },
+            
+            // Image Generation
+            { name: "Midjourney", category: "image", desc: "Generates hyper-realistic images from text prompts via Discord.", link: "https://www.midjourney.com" },
+            { name: "Leonardo.ai", category: "image", desc: "Create production-quality visual assets for your projects with fine-tuned control.", link: "https://leonardo.ai" },
+            { name: "BlueWillow", category: "image", desc: "Free-to-use AI image generator that creates logos, characters, and realistic art.", link: "https://bluewillow.ai" },
+            { name: "Lexica", category: "image", desc: "Search engine and generation tool for Stable Diffusion art.", link: "https://lexica.art" },
+            { name: "SeaArt.ai", category: "image", desc: "Efficient AI painting tool with a massive library of models.", link: "https://seaart.ai" },
+            { name: "Playground AI", category: "image", desc: "A free-to-use online AI image creator that allows mixed art styles.", link: "https://playground.com" },
+            { name: "Adobe Firefly", category: "image", desc: "Adobe's family of creative generative AI models focused on safe commercial use.", link: "https://firefly.adobe.com" },
+            { name: "Canva Magic Studio", category: "image", desc: "Suite of AI tools integrated into Canva for design, editing, and copy.", link: "https://www.canva.com/magic-studio" },
+            { name: "ClipDrop", category: "image", desc: "Relight images, remove backgrounds, and expand pictures with AI.", link: "https://clipdrop.co" },
+            { name: "Photoroom", category: "image", desc: "Create professional product photos instantly using AI background removal.", link: "https://www.photoroom.com" },
+            { name: "Remini", category: "image", desc: "AI tool for restoring, unblurring, and enhancing old or low-quality photos.", link: "https://remini.ai" },
+            { name: "Cleanup.pictures", category: "image", desc: "Remove objects, people, text, and defects from any picture automatically.", link: "https://cleanup.pictures" },
+            { name: "Cutout.pro", category: "image", desc: "AI visual processing platform for background removal and photo enhancement.", link: "https://www.cutout.pro" },
+            { name: "WatermarkRemover", category: "image", desc: "Automatically remove watermarks from images using AI.", link: "https://watermarkremover.io" },
+            { name: "Erase.bg", category: "image", desc: "Remove background from images of humans, animals, or objects.", link: "https://www.erase.bg" },
+            { name: "Remove.bg", category: "image", desc: "The industry standard for automatically removing image backgrounds.", link: "https://www.remove.bg" },
+            
+            // Video
+            { name: "Pika Art", category: "video", desc: "Text-to-video platform that turns ideas into animated clips.", link: "https://pika.art" },
+            { name: "Runway Gen-2", category: "video", desc: "Advanced multi-modal AI system that can generate novel videos.", link: "https://runwayml.com" },
+            { name: "HeyGen", category: "video", desc: "Generate studio-quality videos with AI avatars and text-to-speech.", link: "https://www.heygen.com" },
+            { name: "D-ID", category: "video", desc: "Create talking avatars from still images using AI.", link: "https://www.d-id.com" },
+            { name: "Synthesia", category: "video", desc: "AI video creation platform for training and marketing videos.", link: "https://www.synthesia.io" },
+            { name: "Kaiber", category: "video", desc: "Transform your ideas into stunning visual stories and animations.", link: "https://kaiber.ai" },
+            { name: "Luma Dream Machine", category: "video", desc: "High quality, realistic video generation from text and images.", link: "https://lumalabs.ai/dream-machine" },
+            { name: "Sora", category: "video", desc: "OpenAI's text-to-video model capable of generating complex scenes.", link: "https://openai.com/sora" },
+            
+            // Audio & Voice
+            { name: "ElevenLabs", category: "audio", desc: "The most realistic AI voice generator for text-to-speech and cloning.", link: "https://elevenlabs.io" },
+            { name: "Suno AI", category: "audio", desc: "Create full songs with vocals and lyrics just from a text prompt.", link: "https://suno.ai" },
+            { name: "Udio", category: "audio", desc: "AI music generator creating high-fidelity tracks from simple prompts.", link: "https://www.udio.com" },
+            { name: "Murf.ai", category: "audio", desc: "Simple studio-quality AI voiceovers for videos, presentations, and podcasts.", link: "https://murf.ai" },
+            { name: "Voice.ai", category: "audio", desc: "Change your voice in real-time to sound like anyone else.", link: "https://voice.ai" },
+            { name: "Rask.ai", category: "audio", desc: "Automated video dubbing and translation tool.", link: "https://rask.ai" },
+            { name: "Otter.ai", category: "audio", desc: "AI meeting assistant that records audio, writes notes, and captures slides.", link: "https://otter.ai" },
+            { name: "Fireflies.ai", category: "audio", desc: "Transcribe, summarize, and analyze your voice conversations.", link: "https://fireflies.ai" },
+            { name: "Fathom", category: "audio", desc: "Free app that records, transcribes, and summarizes Zoom meetings.", link: "https://fathom.video" },
+            { name: "MeetGeek", category: "audio", desc: "AI meeting assistant that automatically video records and transcribes meetings.", link: "https://meetgeek.ai" },
+            { name: "Krisp", category: "audio", desc: "AI-powered noise cancelling app for crystal clear meetings.", link: "https://krisp.ai" },
+            { name: "Adobe Podcast Enhance", category: "audio", desc: "Enhance speech by removing background noise and sharpening voice quality.", link: "https://podcast.adobe.com/enhance" },
+            { name: "Lalal.ai", category: "audio", desc: "High-quality audio splitting to extract vocals and instruments.", link: "https://www.lalal.ai" },
+            { name: "Moises AI", category: "audio", desc: "Separate tracks, adjust pitch, and master music with AI.", link: "https://moises.ai" },
+            
+            // Design & Logo
+            { name: "Kittl", category: "design", desc: "Design platform with powerful AI features for creating SVG graphics.", link: "https://kittl.com" },
+            { name: "Looka", category: "design", desc: "AI-powered platform for designing a brand and logo.", link: "https://looka.com" },
+            { name: "Brandmark", category: "design", desc: "AI logo builder that generates unique designs for your business.", link: "https://brandmark.io" },
+            { name: "Stockimg.ai", category: "design", desc: "Generate logos, book covers, posters, and more with AI.", link: "https://stockimg.ai" },
+            { name: "Logo.com", category: "design", desc: "Fast and easy AI logo maker for businesses.", link: "https://logo.com" },
+            { name: "Designs.ai", category: "design", desc: "Suite of online tools to create logos, banners, and voiceovers.", link: "https://designs.ai" },
+            
+            // Productivity, SEO, Writing & Web
+            { name: "Gamma App", category: "productivity", desc: "Create presentations, documents, and webpages in seconds with AI.", link: "https://gamma.app" },
+            { name: "Notion AI", category: "productivity", desc: "Access the limitless power of AI right inside your notes and docs.", link: "https://www.notion.so/product/ai" },
+            { name: "Framer", category: "productivity", desc: "AI-powered website design and publishing platform.", link: "https://www.framer.com" },
+            { name: "10Web", category: "productivity", desc: "Create a WordPress website with AI in minutes.", link: "https://10web.io" },
+            { name: "Durable", category: "productivity", desc: "AI website builder that builds your entire site in 30 seconds.", link: "https://durable.co" },
+            { name: "Appy Pie", category: "productivity", desc: "No-code app and website builder powered by AI.", link: "https://www.appypie.com" },
+            { name: "Mixo", category: "productivity", desc: "Launch and validate your business startup ideas with AI.", link: "https://mixo.io" },
+            { name: "DeepL", category: "productivity", desc: "AI-powered language translation known for high accuracy.", link: "https://www.deepl.com" },
+            { name: "Quillbot", category: "productivity", desc: "Paraphrasing and summarizing tool to improve writing.", link: "https://quillbot.com" },
+            { name: "Grammarly", category: "productivity", desc: "AI writing assistant that checks grammar, tone, and clarity.", link: "https://www.grammarly.com" },
+            { name: "Wordtune", category: "productivity", desc: "AI-powered writing companion that helps you say exactly what you mean.", link: "https://wordtune.com" },
+            { name: "Writesonic", category: "productivity", desc: "AI writer for creating SEO-optimized blog posts, ads, and emails.", link: "https://writesonic.com" },
+            { name: "Copy.ai", category: "productivity", desc: "Generates marketing copy for social media, emails, and blogs.", link: "https://www.copy.ai" },
+            { name: "Rytr", category: "productivity", desc: "Fast and affordable AI writing assistant.", link: "https://rytr.me" },
+            { name: "Anyword", category: "productivity", desc: "Data-driven copywriting platform for enterprises.", link: "https://anyword.com" },
+            { name: "Peppertype", category: "productivity", desc: "Virtual content assistant to create content faster.", link: "https://peppertype.ai" },
+            { name: "Scalenut", category: "productivity", desc: "All-in-one SEO and content marketing platform.", link: "https://scalenut.com" },
+            { name: "Surfer SEO", category: "productivity", desc: "Data-driven SEO tool to optimize content for ranking.", link: "https://surferseo.com" },
+            { name: "NeuronWriter", category: "productivity", desc: "Content optimization tool using semantic models.", link: "https://neuronwriter.com" },
+            { name: "Frase", category: "productivity", desc: "Helps research, write, and optimize content for SEO.", link: "https://frase.io" },
+            { name: "MarketMuse", category: "productivity", desc: "AI content strategy and research platform.", link: "https://marketmuse.com" },
+            { name: "Clearscope", category: "productivity", desc: "SEO content optimization platform.", link: "https://clearscope.io" },
+            { name: "Dashword", category: "productivity", desc: "Content optimization software for SEO.", link: "https://dashword.com" },
+            { name: "ContentHarmonic", category: "productivity", desc: "SEO content tool for analyzing search intent.", link: "https://contentharmony.com" },
+            { name: "Writer.com", category: "productivity", desc: "Enterprise-focused generative AI for writing and governance.", link: "https://writer.com" },
+            { name: "Hemingway Editor", category: "productivity", desc: "App that makes your writing bold and clear.", link: "https://hemingwayapp.com" },
+            { name: "ProWritingAid", category: "productivity", desc: "Grammar checker, style editor, and writing mentor.", link: "https://prowritingaid.com" },
+            { name: "LanguageTool", category: "productivity", desc: "Multilingual grammar and style checker.", link: "https://languagetool.org" }
+        ];
+
+        // --- DOM Elements ---
+        const toolsGrid = document.getElementById('toolsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const categoryBtns = document.querySelectorAll('.cat-btn');
+        const toolCount = document.getElementById('toolCount');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        // --- Initial Render Function ---
+        function renderTools(data) {
+            toolsGrid.innerHTML = '';
+            toolCount.textContent = data.length;
+
+            if (data.length === 0) {
+                toolsGrid.innerHTML = `<div class="col-12 text-center text-muted py-5">No tools found matching your criteria.</div>`;
+                return;
+            }
+
+            data.forEach(tool => {
+                // Create Card HTML
+                const col = document.createElement('div');
+                col.className = 'grid-item'; // Helper for grid layout
+                
+                // Generate a gradient letter avatar
+                const initial = tool.name.charAt(0);
+                
+                // Generate random subtle gradient for card icon based on name char code
+                const hue = tool.name.charCodeAt(0) % 360;
+                
+                // Updated to include the actual link and target="_blank"
+                const cardHTML = `
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, hsl(${hue}, 60%, 20%), hsl(${hue}, 60%, 10%)); color: hsl(${hue}, 80%, 70%);">
+                                ${initial}
+                            </div>
+                            <div>
+                                <h5 class="card-title">${tool.name}</h5>
+                                <div class="card-category">${tool.category}</div>
+                            </div>
+                        </div>
+                        <p class="card-desc">${tool.desc}</p>
+                        <a href="${tool.link}" target="_blank" rel="noopener noreferrer" class="try-btn">Try Now <i class="fa-solid fa-arrow-up-right-from-square ms-2"></i></a>
+                    </div>
+                `;
+                
+                col.innerHTML = cardHTML;
+                toolsGrid.appendChild(col);
+            });
+
+            // Re-trigger observer for new elements
+            observeCards();
+        }
+
+        // --- Filtering Logic ---
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        function filterData() {
+            const filtered = toolsData.filter(tool => {
+                const matchesCategory = currentCategory === 'all' || tool.category === currentCategory;
+                const matchesSearch = tool.name.toLowerCase().includes(currentSearch) || 
+                                      tool.desc.toLowerCase().includes(currentSearch);
+                return matchesCategory && matchesSearch;
+            });
+            renderTools(filtered);
+        }
+
+        // --- Event Listeners ---
+        
+        // 1. Category Click
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update Filter
+                currentCategory = btn.getAttribute('data-category');
+                filterData();
+            });
+        });
+
+        // 2. Search Input
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.toLowerCase();
+            filterData();
+        });
+
+        // --- Scroll Animations (Intersection Observer) ---
+        function observeCards() {
+            const cards = document.querySelectorAll('.glass-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 50); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            cards.forEach(card => observer.observe(card));
+        }
+
+        // --- Scroll To Top Logic ---
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // --- Init ---
+        // Render all on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTools(toolsData);
+        });
+
+    </script>
+</body>
+</html>
